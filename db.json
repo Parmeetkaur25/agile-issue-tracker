@@ -1,0 +1,346 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "Website Redesign",
+      "description": "Modernize the corporate website with a fresh UI.",
+      "owner": "Parmeet",
+      "status": "Active"
+    },
+    {
+      "id": 2,
+      "name": "CRM Dashboard",
+      "description": "Customer relationship management dashboard.",
+      "owner": "Aman",
+      "status": "Planning"
+    },
+    {
+      "id": 3,
+      "name": "Student Portal",
+      "description": "Academic portal for students and faculty.",
+      "owner": "Neha",
+      "status": "Active"
+    },
+    {
+      "id": 4,
+      "name": "E-Commerce App",
+      "description": "Online shopping platform with secure checkout.",
+      "owner": "Rahul",
+      "status": "In Review"
+    },
+    {
+      "id": 5,
+      "name": "HR Management System",
+      "description": "Employee management and payroll system.",
+      "owner": "Priya",
+      "status": "Planning"
+    }
+  ],
+
+  "tasks": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "title": "Build Navbar",
+      "description": "Responsive Navbar",
+      "status": "todo",
+      "priority": "High",
+      "category": "Frontend",
+      "assignee": "Parmeet"
+    },
+    {
+      "id": 2,
+      "projectId": 1,
+      "title": "Hero Section",
+      "description": "Design hero banner",
+      "status": "active",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Aman"
+    },
+    {
+      "id": 3,
+      "projectId": 1,
+      "title": "Footer",
+      "description": "Responsive footer",
+      "status": "done",
+      "priority": "Low",
+      "category": "Frontend",
+      "assignee": "Neha"
+    },
+    {
+      "id": 4,
+      "projectId": 1,
+      "title": "Dark Mode",
+      "description": "Theme switcher",
+      "status": "blocker",
+      "priority": "High",
+      "category": "Frontend",
+      "assignee": "Rahul"
+    },
+    {
+      "id": 5,
+      "projectId": 1,
+      "title": "Contact Form",
+      "description": "Validation",
+      "status": "todo",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Priya"
+    },
+
+    {
+      "id": 6,
+      "projectId": 2,
+      "title": "Login API",
+      "description": "Authentication",
+      "status": "active",
+      "priority": "High",
+      "category": "Backend",
+      "assignee": "Aman"
+    },
+    {
+      "id": 7,
+      "projectId": 2,
+      "title": "User List",
+      "description": "Display customers",
+      "status": "todo",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Parmeet"
+    },
+    {
+      "id": 8,
+      "projectId": 2,
+      "title": "Profile Page",
+      "description": "Customer profile",
+      "status": "done",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Neha"
+    },
+    {
+      "id": 9,
+      "projectId": 2,
+      "title": "Charts",
+      "description": "Analytics dashboard",
+      "status": "blocker",
+      "priority": "High",
+      "category": "Frontend",
+      "assignee": "Rahul"
+    },
+    {
+      "id": 10,
+      "projectId": 2,
+      "title": "Export CSV",
+      "description": "Export reports",
+      "status": "active",
+      "priority": "Low",
+      "category": "Backend",
+      "assignee": "Priya"
+    },
+
+    {
+      "id": 11,
+      "projectId": 3,
+      "title": "Student Login",
+      "description": "Authentication module",
+      "status": "todo",
+      "priority": "High",
+      "category": "Backend",
+      "assignee": "Rahul"
+    },
+    {
+      "id": 12,
+      "projectId": 3,
+      "title": "Attendance",
+      "description": "Attendance dashboard",
+      "status": "active",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Parmeet"
+    },
+    {
+      "id": 13,
+      "projectId": 3,
+      "title": "Grades",
+      "description": "Grade report",
+      "status": "done",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Neha"
+    },
+    {
+      "id": 14,
+      "projectId": 3,
+      "title": "Notifications",
+      "description": "Push notifications",
+      "status": "blocker",
+      "priority": "High",
+      "category": "Backend",
+      "assignee": "Aman"
+    },
+    {
+      "id": 15,
+      "projectId": 3,
+      "title": "Profile",
+      "description": "Student profile",
+      "status": "todo",
+      "priority": "Low",
+      "category": "Frontend",
+      "assignee": "Priya"
+    },
+
+    {
+      "id": 16,
+      "projectId": 4,
+      "title": "Product Listing",
+      "description": "Display products",
+      "status": "todo",
+      "priority": "High",
+      "category": "Frontend",
+      "assignee": "Parmeet"
+    },
+    {
+      "id": 17,
+      "projectId": 4,
+      "title": "Cart",
+      "description": "Shopping cart",
+      "status": "active",
+      "priority": "High",
+      "category": "Frontend",
+      "assignee": "Rahul"
+    },
+    {
+      "id": 18,
+      "projectId": 4,
+      "title": "Payment",
+      "description": "Payment gateway",
+      "status": "blocker",
+      "priority": "High",
+      "category": "Backend",
+      "assignee": "Aman"
+    },
+    {
+      "id": 19,
+      "projectId": 4,
+      "title": "Wishlist",
+      "description": "Wishlist feature",
+      "status": "done",
+      "priority": "Low",
+      "category": "Frontend",
+      "assignee": "Neha"
+    },
+    {
+      "id": 20,
+      "projectId": 4,
+      "title": "Coupons",
+      "description": "Discount system",
+      "status": "active",
+      "priority": "Medium",
+      "category": "Backend",
+      "assignee": "Priya"
+    },
+
+    {
+      "id": 21,
+      "projectId": 5,
+      "title": "Employee Login",
+      "description": "Authentication",
+      "status": "todo",
+      "priority": "High",
+      "category": "Backend",
+      "assignee": "Rahul"
+    },
+    {
+      "id": 22,
+      "projectId": 5,
+      "title": "Payroll",
+      "description": "Salary management",
+      "status": "active",
+      "priority": "High",
+      "category": "Backend",
+      "assignee": "Parmeet"
+    },
+    {
+      "id": 23,
+      "projectId": 5,
+      "title": "Leave Management",
+      "description": "Leave requests",
+      "status": "todo",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Neha"
+    },
+    {
+      "id": 24,
+      "projectId": 5,
+      "title": "Reports",
+      "description": "Generate reports",
+      "status": "done",
+      "priority": "Medium",
+      "category": "Backend",
+      "assignee": "Aman"
+    },
+    {
+      "id": 25,
+      "projectId": 5,
+      "title": "Dashboard Widgets",
+      "description": "Summary cards",
+      "status": "blocker",
+      "priority": "Low",
+      "category": "Frontend",
+      "assignee": "Priya"
+    },
+    {
+      "id": 26,
+      "projectId": 1,
+      "title": "SEO Optimization",
+      "description": "Improve search ranking",
+      "status": "done",
+      "priority": "Medium",
+      "category": "Marketing",
+      "assignee": "Aman"
+    },
+    {
+      "id": 27,
+      "projectId": 2,
+      "title": "Email Notifications",
+      "description": "Send emails",
+      "status": "todo",
+      "priority": "High",
+      "category": "Backend",
+      "assignee": "Rahul"
+    },
+    {
+      "id": 28,
+      "projectId": 3,
+      "title": "Exam Schedule",
+      "description": "Timetable module",
+      "status": "active",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Priya"
+    },
+    {
+      "id": 29,
+      "projectId": 4,
+      "title": "Order History",
+      "description": "Previous orders",
+      "status": "done",
+      "priority": "Low",
+      "category": "Frontend",
+      "assignee": "Parmeet"
+    },
+    {
+      "id": 30,
+      "projectId": 5,
+      "title": "Employee Profile",
+      "description": "Profile page",
+      "status": "active",
+      "priority": "Medium",
+      "category": "Frontend",
+      "assignee": "Neha"
+    }
+  ]
+}

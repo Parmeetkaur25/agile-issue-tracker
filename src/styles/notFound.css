@@ -1,0 +1,39 @@
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: #f9fafb;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: 5rem;
+  color: #2563eb;
+  margin: 0;
+}
+
+.not-found h2 {
+  margin: 0;
+  color: #1f2937;
+}
+
+.not-found p {
+  color: #6b7280;
+  max-width: 450px;
+}
+
+.home-btn {
+  text-decoration: none;
+  background: #2563eb;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.home-btn:hover {
+  background: #1d4ed8;
+}

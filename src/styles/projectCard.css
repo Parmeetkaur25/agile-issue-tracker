@@ -1,0 +1,33 @@
+.project-card {
+  display: block;
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #e5e7eb;
+  transition: 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.project-card h2 {
+  margin-bottom: 12px;
+  color: #111827;
+  font-size: 1.3rem;
+}
+
+.project-card p {
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.view-project {
+  color: #2563eb;
+  font-weight: 600;
+}
