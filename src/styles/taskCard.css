@@ -29,3 +29,24 @@
   font-size: .8rem;
   color: #374151;
 }
+
+@media (max-width: 768px) {
+  .task-card {
+    padding: 16px;
+  }
+
+  .task-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .priority-badge {
+    align-self: flex-start;
+  }
+
+  .task-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

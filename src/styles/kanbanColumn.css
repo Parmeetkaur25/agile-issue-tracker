@@ -29,3 +29,32 @@
   color: #9ca3af;
   margin-top: 40px;
 }
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1200px) {
+  .kanban-board {
+    display: flex;
+    overflow-x: auto;
+    gap: 18px;
+    padding-bottom: 10px;
+  }
+
+  .task-column {
+    min-width: 320px;
+    flex-shrink: 0;
+  }
+
+  .kanban-board::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .kanban-board::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 20px;
+  }
+}
