@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Link, useParams } from "react-router";
 
 import { useTasks } from "../hooks/useTasks";
@@ -13,6 +13,7 @@ function ProjectDetails() {
   const { projectId } = useParams();
 
   const [selectedTask, setSelectedTask] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const {
     data: tasks = [],
@@ -21,10 +22,69 @@ function ProjectDetails() {
     error,
   } = useTasks(projectId);
 
- const {
-  mutate,
-  isPending,
-} = useUpdateTask();
+  const {
+    mutate,
+    isPending,
+  } = useUpdateTask();
+
+  // Move Task
+  const handleTaskMove = useCallback(
+    (task, status) => {
+      setErrorMessage("");
+
+      mutate(
+        {
+          taskId: task.id,
+          projectId,
+          status,
+        },
+        {
+          onError: () => {
+            setErrorMessage(
+              "Failed to update task. Please try again."
+            );
+          },
+        }
+      );
+    },
+    [mutate, projectId]
+  );
+
+  // Open Task Modal
+  const handleTaskClick = useCallback((task) => {
+    setSelectedTask(task);
+  }, []);
+
+  // Close Task Modal
+  const handleCloseModal = useCallback(() => {
+    setSelectedTask(null);
+  }, []);
+
+  // Memoized filtered task lists
+  const {
+    todoTasks,
+    activeTasks,
+    blockerTasks,
+    doneTasks,
+  } = useMemo(() => {
+    return {
+      todoTasks: tasks.filter(
+        (task) => task.status === "todo"
+      ),
+
+      activeTasks: tasks.filter(
+        (task) => task.status === "active"
+      ),
+
+      blockerTasks: tasks.filter(
+        (task) => task.status === "blocker"
+      ),
+
+      doneTasks: tasks.filter(
+        (task) => task.status === "done"
+      ),
+    };
+  }, [tasks]);
 
   if (isLoading) {
     return <h2>Loading Tasks...</h2>;
@@ -37,30 +97,6 @@ function ProjectDetails() {
         <p>{error.message}</p>
       </>
     );
-  }
-
-  const todoTasks = tasks.filter(
-    (task) => task.status === "todo"
-  );
-
-  const activeTasks = tasks.filter(
-    (task) => task.status === "active"
-  );
-
-  const blockerTasks = tasks.filter(
-    (task) => task.status === "blocker"
-  );
-
-  const doneTasks = tasks.filter(
-    (task) => task.status === "done"
-  );
-
-  function handleTaskMove(task, status) {
-   mutate({
-  taskId: task.id,
-  projectId,
-  status,
-});
   }
 
   return (
@@ -88,36 +124,42 @@ function ProjectDetails() {
         </div>
       </header>
 
+      {errorMessage && (
+        <div className="error-banner">
+          {errorMessage}
+        </div>
+      )}
+
       <div className="kanban-board">
         <KanbanColumn
           title="Todo"
           tasks={todoTasks}
-          loading = {isPending}
-          onTaskClick={setSelectedTask}
+          loading={isPending}
+          onTaskClick={handleTaskClick}
           onTaskMove={handleTaskMove}
         />
 
         <KanbanColumn
           title="Active"
           tasks={activeTasks}
-          loading = {isPending}
-          onTaskClick={setSelectedTask}
+          loading={isPending}
+          onTaskClick={handleTaskClick}
           onTaskMove={handleTaskMove}
         />
 
         <KanbanColumn
           title="Blocker"
           tasks={blockerTasks}
-          loading = {isPending}
-          onTaskClick={setSelectedTask}
+          loading={isPending}
+          onTaskClick={handleTaskClick}
           onTaskMove={handleTaskMove}
         />
 
         <KanbanColumn
           title="Done"
           tasks={doneTasks}
-          loading = {isPending}
-          onTaskClick={setSelectedTask}
+          loading={isPending}
+          onTaskClick={handleTaskClick}
           onTaskMove={handleTaskMove}
         />
       </div>
@@ -125,7 +167,7 @@ function ProjectDetails() {
       {selectedTask && (
         <TaskModal
           task={selectedTask}
-          onClose={() => setSelectedTask(null)}
+          onClose={handleCloseModal}
         />
       )}
     </section>

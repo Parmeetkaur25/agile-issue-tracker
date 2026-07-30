@@ -102,7 +102,7 @@
       "projectId": 2,
       "title": "User List",
       "description": "Display customers",
-      "status": "todo",
+      "status": "done",
       "priority": "Medium",
       "category": "Frontend",
       "assignee": "Parmeet"
@@ -122,7 +122,7 @@
       "projectId": 2,
       "title": "Charts",
       "description": "Analytics dashboard",
-      "status": "blocker",
+      "status": "active",
       "priority": "High",
       "category": "Frontend",
       "assignee": "Rahul"
@@ -162,7 +162,7 @@
       "projectId": 3,
       "title": "Grades",
       "description": "Grade report",
-      "status": "done",
+      "status": "active",
       "priority": "Medium",
       "category": "Frontend",
       "assignee": "Neha"
@@ -182,7 +182,7 @@
       "projectId": 3,
       "title": "Profile",
       "description": "Student profile",
-      "status": "todo",
+      "status": "done",
       "priority": "Low",
       "category": "Frontend",
       "assignee": "Priya"
@@ -192,7 +192,7 @@
       "projectId": 4,
       "title": "Product Listing",
       "description": "Display products",
-      "status": "done",
+      "status": "active",
       "priority": "High",
       "category": "Frontend",
       "assignee": "Parmeet"
@@ -202,7 +202,7 @@
       "projectId": 4,
       "title": "Cart",
       "description": "Shopping cart",
-      "status": "done",
+      "status": "todo",
       "priority": "High",
       "category": "Frontend",
       "assignee": "Rahul"

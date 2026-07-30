@@ -41,11 +41,10 @@ export const useUpdateTask = () => {
       // Rollback
       queryClient.setQueryData(
         ["tasks", variables.projectId],
-        context?.previousTasks
+        context.previousTasks
       );
 
-      alert("Failed to update task.");
-      console.error(error);
+     
     },
 
     onSettled: (data, error, variables) => {
