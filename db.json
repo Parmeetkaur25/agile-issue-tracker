@@ -132,7 +132,7 @@
       "projectId": 2,
       "title": "Export CSV",
       "description": "Export reports",
-      "status": "active",
+      "status": "done",
       "priority": "Low",
       "category": "Backend",
       "assignee": "Priya"
@@ -358,6 +358,17 @@
       "projectId": 5,
       "createdAt": "7/30/2026",
       "id": "WoMhAgGvRgE"
+    },
+    {
+      "title": "adf",
+      "description": "ad",
+      "priority": "Medium",
+      "status": "todo",
+      "category": "",
+      "assignee": "sd",
+      "projectId": 2,
+      "createdAt": "7/30/2026",
+      "id": "6-CDNOgkzAo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
