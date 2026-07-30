@@ -13,6 +13,7 @@ function ProjectDetails() {
   const { projectId } = useParams();
 
   const [selectedTask, setSelectedTask] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const {
     data: tasks = [],
@@ -29,11 +30,22 @@ function ProjectDetails() {
   // Move Task
   const handleTaskMove = useCallback(
     (task, status) => {
-      mutate({
-        taskId: task.id,
-        projectId,
-        status,
-      });
+      setErrorMessage("");
+
+      mutate(
+        {
+          taskId: task.id,
+          projectId,
+          status,
+        },
+        {
+          onError: () => {
+            setErrorMessage(
+              "Failed to update task. Please try again."
+            );
+          },
+        }
+      );
     },
     [mutate, projectId]
   );
@@ -111,6 +123,12 @@ function ProjectDetails() {
           </Link>
         </div>
       </header>
+
+      {errorMessage && (
+        <div className="error-banner">
+          {errorMessage}
+        </div>
+      )}
 
       <div className="kanban-board">
         <KanbanColumn

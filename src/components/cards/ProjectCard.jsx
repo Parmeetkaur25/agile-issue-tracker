@@ -7,13 +7,27 @@ function ProjectCard({ project }) {
       to={`/project/${project.id}`}
       className="project-card"
     >
+      <div className="project-card-top">
+        <div className="project-icon">📁</div>
+
+        <span className="project-badge">
+          Project
+        </span>
+      </div>
+
       <h2>{project.title}</h2>
 
       <p>{project.description}</p>
 
-      <span className="view-project">
-        View Project →
-      </span>
+      <div className="project-footer">
+        <span className="project-id">
+          #{project.id}
+        </span>
+
+        <span className="view-project">
+          Open Board →
+        </span>
+      </div>
     </Link>
   );
 }
