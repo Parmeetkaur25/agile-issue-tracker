@@ -59,27 +59,27 @@ function TaskModal({ task, onClose }) {
         <div className="task-info-grid">
 
           <div>
-            <span>Priority</span>
+            <span>Priority </span>
             <strong>{task.priority}</strong>
           </div>
 
           <div>
-            <span>Status</span>
+            <span>Status </span>
             <strong>{task.status}</strong>
           </div>
 
           <div>
-            <span>Category</span>
+            <span>Category </span>
             <strong>{task.category}</strong>
           </div>
 
           <div>
-            <span>Assignee</span>
+            <span>Assignee </span>
             <strong>{task.assignee}</strong>
           </div>
 
           <div>
-            <span>Created</span>
+            <span>Created </span>
             <strong>{task.createdAt}</strong>
           </div>
 

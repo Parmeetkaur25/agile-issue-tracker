@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 
-import { useTasks } from "../hooks/usetasks";
+import { useTasks } from "../hooks/useTasks";
+import { useUpdateTask } from "../hooks/useUpdateTask";
 
-import TaskColumn from "../features/tasks/components/TaskColumn/TaskColumn";
+import KanbanColumn from "../components/ui/KanbanColumn";
 import TaskModal from "../features/tasks/components/TaskModal/TaskModal";
+
 import "../styles/projectDetails.css";
 
 function ProjectDetails() {
@@ -12,7 +14,17 @@ function ProjectDetails() {
 
   const [selectedTask, setSelectedTask] = useState(null);
 
-  const { data: tasks = [], isLoading, isError, error } = useTasks(projectId);
+  const {
+    data: tasks = [],
+    isLoading,
+    isError,
+    error,
+  } = useTasks(projectId);
+
+ const {
+  mutate,
+  isPending,
+} = useUpdateTask();
 
   if (isLoading) {
     return <h2>Loading Tasks...</h2>;
@@ -27,40 +39,28 @@ function ProjectDetails() {
     );
   }
 
-  const groupedTasks = tasks.reduce(
-    (groups, task) => {
-      groups[task.status].push(task);
-      return groups;
-    },
-    {
-      todo: [],
-      active: [],
-      blocker: [],
-      done: [],
-    },
+  const todoTasks = tasks.filter(
+    (task) => task.status === "todo"
   );
 
-  const columns = [
-    {
-      title: "Todo",
-      tasks: groupedTasks.todo,
-    },
-    {
-      title: "Active",
-      tasks: groupedTasks.active,
-    },
-    {
-      title: "Blocker",
-      tasks: groupedTasks.blocker,
-    },
-    {
-      title: "Done",
-      tasks: groupedTasks.done,
-    },
-  ];
+  const activeTasks = tasks.filter(
+    (task) => task.status === "active"
+  );
 
-  function handleTaskClick(task) {
-    setSelectedTask(task);
+  const blockerTasks = tasks.filter(
+    (task) => task.status === "blocker"
+  );
+
+  const doneTasks = tasks.filter(
+    (task) => task.status === "done"
+  );
+
+  function handleTaskMove(task, status) {
+   mutate({
+  taskId: task.id,
+  projectId,
+  status,
+});
   }
 
   return (
@@ -72,28 +72,62 @@ function ProjectDetails() {
         </div>
 
         <div className="project-actions">
-          <Link to="/tasks/new" className="create-task-btn">
+          <Link
+            to={`/project/${projectId}/new-task`}
+            className="create-task-btn"
+          >
             + New Task
           </Link>
 
-          <Link to="/" className="back-btn">
+          <Link
+            to="/"
+            className="back-btn"
+          >
             ← Back
           </Link>
         </div>
       </header>
 
       <div className="kanban-board">
-        {columns.map((column) => (
-          <TaskColumn
-            key={column.title}
-            title={column.title}
-            tasks={column.tasks}
-            onTaskClick={handleTaskClick}
-          />
-        ))}
+        <KanbanColumn
+          title="Todo"
+          tasks={todoTasks}
+          loading = {isPending}
+          onTaskClick={setSelectedTask}
+          onTaskMove={handleTaskMove}
+        />
+
+        <KanbanColumn
+          title="Active"
+          tasks={activeTasks}
+          loading = {isPending}
+          onTaskClick={setSelectedTask}
+          onTaskMove={handleTaskMove}
+        />
+
+        <KanbanColumn
+          title="Blocker"
+          tasks={blockerTasks}
+          loading = {isPending}
+          onTaskClick={setSelectedTask}
+          onTaskMove={handleTaskMove}
+        />
+
+        <KanbanColumn
+          title="Done"
+          tasks={doneTasks}
+          loading = {isPending}
+          onTaskClick={setSelectedTask}
+          onTaskMove={handleTaskMove}
+        />
       </div>
 
-      <TaskModal task={selectedTask} onClose={() => setSelectedTask(null)} />
+      {selectedTask && (
+        <TaskModal
+          task={selectedTask}
+          onClose={() => setSelectedTask(null)}
+        />
+      )}
     </section>
   );
 }

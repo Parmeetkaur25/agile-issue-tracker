@@ -36,7 +36,7 @@ const router = createBrowserRouter([
 
 
           {
-            path: "tasks/new",
+            path: "project/:projectId/new-task",
             element: <NewTask />,
             action: createTaskAction,
           },
