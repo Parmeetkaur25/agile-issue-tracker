@@ -1,7 +1,7 @@
 import TaskCard from "../../features/tasks/components/TaskCard/TaskCard";
 
 import "../../styles/kanbanColumn.css";
-
+import { memo } from "react";
 function KanbanColumn({
   title,
   tasks,
@@ -45,4 +45,4 @@ function KanbanColumn({
   );
 }
 
-export default KanbanColumn;
+export default memo(KanbanColumn);

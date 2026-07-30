@@ -1,5 +1,5 @@
 import "../TaskCard/Taskcard.css";
-
+import { memo } from "react";
 function TaskCard({
   task,
   onClick,
@@ -88,4 +88,4 @@ function TaskCard({
   );
 }
 
-export default TaskCard;
+export default memo(TaskCard);
