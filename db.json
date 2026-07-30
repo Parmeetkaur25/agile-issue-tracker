@@ -82,7 +82,7 @@
       "projectId": 1,
       "title": "Contact Form",
       "description": "Validation",
-      "status": "todo",
+      "status": "active",
       "priority": "Medium",
       "category": "Frontend",
       "assignee": "Priya"
@@ -192,7 +192,7 @@
       "projectId": 4,
       "title": "Product Listing",
       "description": "Display products",
-      "status": "todo",
+      "status": "done",
       "priority": "High",
       "category": "Frontend",
       "assignee": "Parmeet"
@@ -202,7 +202,7 @@
       "projectId": 4,
       "title": "Cart",
       "description": "Shopping cart",
-      "status": "active",
+      "status": "done",
       "priority": "High",
       "category": "Frontend",
       "assignee": "Rahul"
@@ -212,7 +212,7 @@
       "projectId": 4,
       "title": "Payment",
       "description": "Payment gateway",
-      "status": "blocker",
+      "status": "done",
       "priority": "High",
       "category": "Backend",
       "assignee": "Aman"
@@ -232,7 +232,7 @@
       "projectId": 4,
       "title": "Coupons",
       "description": "Discount system",
-      "status": "active",
+      "status": "done",
       "priority": "Medium",
       "category": "Backend",
       "assignee": "Priya"
@@ -347,6 +347,17 @@
       "projectId": 2,
       "createdAt": "7/28/2026",
       "id": "CKVoOjV9xZA"
+    },
+    {
+      "title": "we",
+      "description": "ew",
+      "priority": "Medium",
+      "status": "todo",
+      "category": "w",
+      "assignee": "w",
+      "projectId": 5,
+      "createdAt": "7/30/2026",
+      "id": "WoMhAgGvRgE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

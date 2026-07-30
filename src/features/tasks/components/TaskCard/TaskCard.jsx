@@ -1,21 +1,36 @@
-import "./Taskcard.css";
+import "../TaskCard/Taskcard.css";
 
-function TaskCard({ task, onClick }) {
-  const priorityClass = task.priority.toLowerCase();
+function TaskCard({
+  task,
+  onClick,
+  loading,
+  onMove,
+}) {
+
+  const nextStatusMap = {
+    todo: "active",
+    active: "done",
+    blocker: "active",
+    done: null,
+  };
+
+  const nextStatus = nextStatusMap[task.status];
 
   return (
     <article
       className="task-card"
-      onClick={() => onClick?.(task)}
+      onClick={onClick}
     >
       <div className="task-card__header">
+
         <h3>{task.title}</h3>
 
         <span
-          className={`priority-badge priority-${priorityClass}`}
+          className={`priority-badge ${task.priority.toLowerCase()}`}
         >
           {task.priority}
         </span>
+
       </div>
 
       <p className="task-card__description">
@@ -23,13 +38,17 @@ function TaskCard({ task, onClick }) {
       </p>
 
       <div className="task-card__tags">
+
         <span className="tag">
           {task.category}
         </span>
 
-        <span className="status">
+        <span
+          className={`status-badge ${task.status}`}
+        >
           {task.status}
         </span>
+
       </div>
 
       <div className="task-card__footer">
@@ -37,7 +56,7 @@ function TaskCard({ task, onClick }) {
         <div className="assignee">
 
           <div className="avatar">
-            {task.assignee.charAt(0)}
+            {task.assignee?.charAt(0).toUpperCase()}
           </div>
 
           <span>{task.assignee}</span>
@@ -49,6 +68,22 @@ function TaskCard({ task, onClick }) {
         </span>
 
       </div>
+
+      {nextStatus && (
+        <button disabled={loading}
+          className="move-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+
+            onMove(nextStatus);
+          }}
+        >
+          {loading
+? "Updating..."
+: `Move to ${nextStatus}`}
+        </button>
+      )}
+
     </article>
   );
 }

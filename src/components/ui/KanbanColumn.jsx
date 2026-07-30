@@ -1,29 +1,45 @@
-import TaskCard from "../cards/Taskcard";
+import TaskCard from "../../features/tasks/components/TaskCard/TaskCard";
 
 import "../../styles/kanbanColumn.css";
 
-function KanbanColumn({ title, tasks }) {
+function KanbanColumn({
+  title,
+  tasks,
+  loading,
+  onTaskClick,
+  onTaskMove,
+}) {
   return (
-    <section className="kanban-column">
-      <div className="column-header">
-        <h2>
-          {title} ({tasks.length})
-        </h2>
+    <section className="task-column">
+      <div className="task-column__header">
+        <h2>{title}</h2>
+
+        <span className="task-count">
+          {tasks.length}
+        </span>
       </div>
 
-      <div className="column-body">
+      <div className="task-column__content">
+
         {tasks.length === 0 ? (
-          <p className="empty-state">
-            No tasks available
-          </p>
+          <div className="empty-state">
+            <h3>No Tasks</h3>
+            <p>No tasks available.</p>
+          </div>
         ) : (
           tasks.map((task) => (
             <TaskCard
               key={task.id}
               task={task}
+              loading={loading}
+              onClick={() => onTaskClick(task)}
+              onMove={(status) =>
+                onTaskMove(task, status)
+              }
             />
           ))
         )}
+
       </div>
     </section>
   );
